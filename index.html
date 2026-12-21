@@ -1,0 +1,140 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MealRaja • Recipe kitchen</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#a53614">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+<script defer src="kitchen.js"></script>
+</head>
+<body>
+<div class="welcome" aria-hidden="true">
+ <div class="wordmark">
+  <svg viewBox="0 0 120 88">
+   <g class="wisps"><path d="M46 35c9-12-11-13-2-25"/><path d="M60 33c11-13-11-16 0-30"/><path d="M74 35c9-12-11-13-2-25"/></g>
+   <path d="M16 44h88c-4 21-19 33-44 33S20 65 16 44ZM42 84h36M8 44h104"/>
+  </svg>
+  Meal<span>Raja</span>
+  <div class="flourish">✦</div>
+ </div>
+</div>
+<div id="pagePhoto" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><a href="./index.html" class="brand"><svg viewBox="0 0 40 40"><path d="M10 27V21C-3 19 3 3 13 8Q20 -2 27 8C38 3 43 19 30 21V34H10Z M10 27H30 M17 21V17 M23 21V17"/></svg>Meal<span>Raja</span></a>
+<nav><button id="home" class="active">Explore</button><button id="saved">♡ Saved <small id="count"></small></button><button id="planOpen">Meal planner</button></nav>
+<button id="random">⚄ &nbsp; Surprise me</button><button id="account">Log in</button></header>
+<dialog id="auth" aria-labelledby="authTitle">
+ <button class="dismiss" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="authTitle">Log in</h2>
+ <p id="authInfo"></p>
+ <form id="authForm">
+  <label>Email<input id="email" name="email" type="email" autocomplete="username" required maxlength="254"></label>
+  <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256" placeholder="At least 12 characters"></label>
+  <button class="authAction" id="submitAuth">Log in</button>
+  <button type="button" id="switchAuth">Create an account</button>
+ </form>
+ <button class="authAction" id="logout" hidden>Log out</button>
+ <p role="alert" id="authError"></p>
+</dialog>
+<main>
+<section id="hero">
+<div id="scene"></div>
+<div class="copy"><div class="label" id="label">✦ &nbsp; RECIPE OF THE DAY</div>
+<h1 id="title"></h1><div id="meta"></div>
+<button class="primary" id="open">View recipe &nbsp; ↗</button><button class="heart" id="favorite" aria-label="Save recipe"></button></div>
+<div id="controls"><button id="prev" aria-label="Previous recipe">←</button><button id="next" aria-label="Next recipe">→</button></div>
+</section>
+<form id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="Search recipes" placeholder="Search meals, ingredients or breakfast…" autocomplete="off"><button class="primary">Search</button></form>
+<div class="tools">
+ <button id="pantryOpen">✦ Cook with ingredients</button>
+ <button id="budgetOpen">₹ Budget planner</button>
+ <button id="shopOpen">Grocery list</button>
+ <button id="install">Install app</button>
+</div>
+<section id="browse"><h2 id="heading">Explore recipes</h2><div id="filters"></div><p id="status" role="status"></p><div id="grid"></div></section>
+</main>
+<footer>MealRaja &nbsp; • &nbsp; More recipes and cooking videos via <a href="https://www.themealdb.com/">TheMealDB</a> and YouTube</footer>
+<dialog id="recipe"><button id="close" aria-label="Close">×</button><button id="photoToggle">View full-screen photo</button><div id="details"></div></dialog>
+<dialog id="pantry" class="toolDialog" aria-labelledby="pantryTitle">
+ <button class="dismiss" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="pantryTitle">What's in your kitchen?</h2>
+ <form id="pantryForm">
+  <label>Ingredients, separated by commas<input id="ingredients" required maxlength="320" placeholder="Potato, onion, tomato"></label>
+  <button class="primary">Build a recipe</button>
+  <button id="askChef" type="button">✦ Generate with AI</button>
+ </form>
+ <small>AI sends only these ingredients to OpenAI and requires a configured server. Review generated recipes before cooking.</small>
+ <p role="status" id="pantryStatus"></p><div id="ideas"></div>
+</dialog>
+<dialog id="budget" class="toolDialog" aria-labelledby="budgetTitle">
+ <button class="dismiss" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="budgetTitle">Plan on a budget</h2><p id="budgetWeek"></p>
+ <form id="budgetForm">
+  <div class="fields"><label>Weekly limit (₹)<input id="limit" type="number" min="1" max="10000000" required value="1500"></label>
+  <label>People<input id="diners" type="number" required min="1" max="100" value="2"></label></div>
+  <details><summary>Edit estimated cost per serving</summary><p>Sample prices in rupees. Adjust for your local shops.</p><div id="prices" class="fields"></div></details>
+  <p id="estimate" role="status"></p>
+  <button class="primary" id="fillWeek">Fill empty meals</button>
+ </form>
+</dialog>
+<dialog id="shopping" class="toolDialog" aria-labelledby="shoppingTitle">
+ <button class="dismiss" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="shoppingTitle">Grocery list</h2><p id="shopWeek"></p>
+ <div id="shopItems"></div><p id="shopStatus" role="status"></p>
+ <button id="copyList" class="primary">Copy remaining items</button>
+ <button id="shopPlan">Open meal planner</button>
+</dialog>
+<dialog id="planner" aria-labelledby="planTitle">
+ <button class="dismiss" aria-label="Close planner" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="planTitle">Weekly meal planner</h2>
+ <div class="weekBar"><button id="weekBack" aria-label="Previous week">←</button><strong id="weekLabel"></strong><button id="weekNext" aria-label="Next week">→</button><button id="thisWeek">This week</button></div>
+ <p id="progress" role="status"></p>
+ <button id="weekBudget">₹ Plan on a budget</button><button id="weekShop">Grocery list</button>
+ <div id="days"></div>
+ <small>Daily estimates include one serving of each planned meal. Recipes without nutrition data are excluded.</small>
+</dialog>
+<dialog id="slot" aria-labelledby="slotTitle">
+ <button class="dismiss" aria-label="Cancel" onclick="this.closest('dialog').close()">×</button>
+ <h2 id="slotTitle">Plan a meal</h2>
+ <form id="slotForm">
+  <label>Date<input type="date" id="mealDate" required></label>
+  <label>Meal<select id="mealTime"><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select></label>
+  <label>Recipe<select id="mealChoice" required></select></label>
+  <label>People<input id="mealCount" type="number" min="1" step="1" required></label>
+  <small id="slotNote" role="status"></small>
+  <div><button class="primary">Save meal</button> <button type="button" id="removeMeal">Remove</button></div>
+ </form>
+</dialog>
+<dialog id="cook" aria-labelledby="cookName">
+ <button class="dismiss" id="exitCook" aria-label="Exit cooking assistant">×</button>
+ <div class="cookLabel">COOKING ASSISTANT</div>
+ <h2 id="cookName"></h2>
+ <details><summary id="cookSummary"></summary><div id="cookItems"></div></details>
+ <div class="guide">
+  <strong id="stepCount"></strong>
+  <progress id="cookProgress" aria-label="Recipe progress"></progress>
+  <p id="instruction" aria-live="polite"></p>
+  <div class="voiceSettings">
+   <label>Language / भाषा<select id="voiceLanguage"><option value="en">English</option><option value="hi" lang="hi">हिन्दी</option></select></label>
+   <label>Voice / आवाज़<select id="voiceChoice"></select></label>
+  </div>
+  <button id="voice">Read aloud</button>
+  <small id="voiceStatus" role="status"></small>
+  <button id="listen">Start voice commands</button>
+  <small id="listenStatus" role="status"></small>
+ </div>
+ <div class="cookBar"><button id="backStep">← Back</button><button class="primary" id="nextStep">Next step →</button></div>
+ <section class="cookTimer">
+  <div class="cookBar"><strong>Kitchen timer</strong><output id="clockFace" role="timer">00:00</output></div>
+  <form id="timerForm">
+   <label>Minutes<input id="mins" type="number" min="0" max="1440" required></label>
+   <label>Seconds<input id="secs" type="number" min="0" max="59" required></label>
+   <button id="runTimer">Start</button><button type="button" id="resetTimer">Reset</button>
+  </form>
+  <small id="timerStatus" role="status"></small>
+ </section>
+</dialog>
+</body></html>
